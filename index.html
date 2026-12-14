@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpendWise | Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="SpendWise home"><span class="brand-mark">S</span><span>spend<span class="brand-light">wise</span></span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-link" data-page="expenses"><span class="nav-icon">↗</span>My expenses</button>
+        <button class="nav-link" data-page="split"><span class="nav-icon">⇄</span>Split money</button>
+        <button class="nav-link" data-page="groups"><span class="nav-icon">♧</span>My groups</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span class="tip-icon">✦</span><strong>Small steps matter</strong><p>Track your spending regularly and make your money work smarter.</p></div>
+        <div class="profile"><div class="avatar">Y</div><div><strong>Your account</strong><small>Personal workspace</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div><p class="eyebrow" id="todayLabel">YOUR MONEY, IN ONE PLACE</p><h1 id="pageTitle">Dashboard</h1></div>
+        <button class="button button-primary top-add" data-open-expense>＋ Add expense</button>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row"><div><h2>Good to see you! <span>✦</span></h2><p>Here’s what’s happening with your money.</p></div><div class="month-pill" id="currentMonth">This month</div></div>
+        <div class="summary-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total expenses</span><span class="stat-icon purple">↗</span></div><strong id="dashTotal">₹0</strong><small>Personal spending recorded</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Monthly budget</span><span class="stat-icon blue">◎</span></div><strong id="dashBudget">₹15,000</strong><small>Set in your budget settings</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Budget remaining</span><span class="stat-icon green">✓</span></div><strong id="dashRemaining">₹15,000</strong><small id="budgetMessage">You’re within your budget</small></article>
+        </div>
+        <div class="budget-edit-row">
+            <div>
+                <h3>Monthly Budget Settings</h3>
+                <p>Set how much you want to spend this month.</p>
+            </div>
+            <button class="button button-primary" id="editBudgetBtn">
+                Edit Budget
+            </button>
+        </div>
+        <div class="content-grid">
+          <article class="panel spending-panel"><div class="panel-heading"><div><h3>Spending overview</h3><p>Your expenses by category</p></div><span class="soft-tag">This month</span></div><div id="categoryOverview" class="category-list"><div class="empty-state">Add an expense to see your spending breakdown.</div></div></article>
+          <article class="panel quick-panel"><div class="panel-heading"><div><h3>Quick actions</h3><p>What would you like to do?</p></div></div><button class="quick-action" data-open-expense><span class="quick-icon lavender">＋</span><span><strong>Add an expense</strong><small>Record a personal purchase</small></span><b>›</b></button><button class="quick-action" data-page="split"><span class="quick-icon mint">⇄</span><span><strong>Split a bill</strong><small>Share costs with friends</small></span><b>›</b></button><button class="quick-action" data-page="groups"><span class="quick-icon peach">♧</span><span><strong>View groups</strong><small>Manage your outings</small></span><b>›</b></button></article>
+        </div>
+        <article class="panel recent-panel"><div class="panel-heading"><div><h3>Recent expenses</h3><p>Your latest personal transactions</p></div><button class="text-button" data-page="expenses">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Expense</th><th>Category</th><th>Date</th><th class="align-right">Amount</th></tr></thead><tbody id="recentTable"><tr><td colspan="4" class="empty-state">No expenses yet. Add your first expense!</td></tr></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="page-expenses">
+        <div class="section-intro">
+          <div>
+            <h2>Your expenses</h2>
+            <p>Keep track of where your money goes.</p>
+          </div>
+        </div>
+        <div class="filter-row"><input type="search" id="expenseSearch" placeholder="Search expenses..." aria-label="Search expenses"><select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Health</option><option>Other</option></select></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Expense</th><th>Category</th><th>Date</th><th class="align-right">Amount</th><th></th></tr></thead><tbody id="expensesTable"><tr><td colspan="5" class="empty-state">No expenses added yet.</td></tr></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="page-split">
+        <div class="section-intro"><div><h2>Split money with friends</h2><p>Enter a bill and find out who owes whom.</p></div></div>
+        <div class="split-layout">
+          <article class="panel split-form"><div class="panel-heading"><div><h3>Create a shared bill</h3><p>For your next meal, trip or outing.</p></div><span class="stat-icon green">⇄</span></div>
+            <form id="splitForm">
+              <label for="billTitle">Bill description</label><input id="billTitle" type="text" placeholder="e.g. Dinner at Marina" required>
+              <label for="billAmount">Total amount (₹)</label><input id="billAmount" type="number" min="1" step="0.01" placeholder="e.g. 1200" required>
+              <label for="friendNames">People sharing the bill</label><textarea id="friendNames" rows="3" placeholder="Enter names separated by commas&#10;e.g. Harish, Rahul, Priya" required></textarea>
+              <label for="paidBy">Who paid the full bill?</label><select id="paidBy" required><option value="">Add names first</option></select>
+              <button class="button button-primary full-button" type="submit">Calculate split →</button>
+            </form>
+          </article>
+          <article class="panel result-panel"><div class="panel-heading"><div><h3>Split summary</h3><p>Your calculation will appear here.</p></div></div><div id="splitResult" class="result-placeholder"><div class="result-illustration">⇄</div><strong>Ready to split?</strong><p>Fill in the bill details to see each person’s share and settlement.</p></div></article>
+        </div>
+        <div class="notice"><strong>How this works:</strong> This beginner version splits the total equally and assumes one person paid the entire bill. It calculates how much each other person should pay that person.</div>
+      </section>
+
+      <section class="page" id="page-groups">
+        <div class="section-intro"><div><h2>Your groups</h2><p>Shared bills you've calculated on this device.</p></div></div>
+        <div id="groupsList" class="groups-grid"><div class="panel empty-state">Your shared bill history will appear here after you calculate a split.</div></div>
+      </section>
+
+      <footer class="footer">SpendWise <span>•</span> Your personal money companion</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="expenseModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">PERSONAL FINANCE</p><h2 id="modalTitle">Add an expense</h2></div><button class="close-button" id="closeModal" aria-label="Close">×</button></div>
+      <form id="expenseForm">
+        <label for="expenseName">Expense name</label><input id="expenseName" type="text" placeholder="e.g. Lunch with friends" required>
+        <div class="form-two"><div><label for="expenseAmount">Amount (₹)</label><input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="250" required></div><div><label for="expenseCategory">Category</label><select id="expenseCategory"><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Health</option><option>Other</option></select></div></div>
+        <label for="expenseDate">Date</label><input id="expenseDate" type="date" required>
+        <button class="button button-primary full-button" type="submit">Save expense</button>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
